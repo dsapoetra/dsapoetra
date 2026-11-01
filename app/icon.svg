@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- The theme toggle's head, split: Angel left (halo), Demon right (horn). Colours from globals.css. -->
+  <defs>
+    <clipPath id="l"><rect width="12" height="24"/></clipPath>
+    <clipPath id="r"><rect x="12" width="12" height="24"/></clipPath>
+  </defs>
+  <g fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <g clip-path="url(#l)">
+      <rect width="24" height="24" rx="5" fill="#fbf8f1"/>
+      <circle cx="12" cy="15" r="5" stroke="#8a6416"/>
+      <ellipse cx="12" cy="5" rx="6.5" ry="2" stroke="#e2b54a"/>
+    </g>
+    <g clip-path="url(#r)">
+      <rect width="24" height="24" rx="5" fill="#0c0a0b"/>
+      <circle cx="12" cy="15" r="5" stroke="#ff7a4d"/>
+      <path d="M15.4 11.3l2.1-6.8-4 5.2" stroke="#d4213d"/>
+    </g>
+  </g>
+</svg>
