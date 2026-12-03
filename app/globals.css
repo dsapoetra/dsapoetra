@@ -16,7 +16,7 @@
  *    part of the page rather than as its frame.
  *
  * 3. Reading measures are fixed per template, not global: 880 for the home
- *    page below the hero, 1120 for Creation, 720 for a case study or note.
+ *    page below the hero, 720 for a case study or note.
  */
 
 /*
@@ -346,12 +346,6 @@ img {
   color: var(--fg2);
 }
 
-.site-footer nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 24px;
-}
-
 .site-content {
   flex: 1;
   display: flex;
@@ -370,8 +364,7 @@ img {
 }
 
 .wrap--home { max-width: 880px; }
-.wrap--creation { max-width: 1120px; }
-.wrap--read { max-width: 720px; }   /* case study, note, about, now */
+.wrap--read { max-width: 720px; }   /* case study, note */
 
 /* --------------------------------------------------------------------------
    Shared type
@@ -558,11 +551,13 @@ img {
 .film__links {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 12px;
   gap: 12px;
   pointer-events: auto;
 }
 
-.film__link {
+.btn {
   display: inline-flex;
   align-items: center;
   gap: 10px;
@@ -577,14 +572,20 @@ img {
   transition: background 200ms ease, color 200ms ease;
 }
 
-.film__link:hover {
+.btn:hover,
+.btn--primary {
   background: var(--fg);
   color: var(--bg);
+  text-shadow: none;
+}
+
+.btn--primary:hover {
+  background: none;
+  color: var(--fg);
 }
 
 /* The scroll furniture only exists while the film is scrubbing. */
 .film__cue,
-.film__chapters,
 .film__bar {
   display: none;
   position: absolute;
@@ -596,30 +597,10 @@ img {
   display: block;
 }
 
-.film--on .film__chapters {
-  display: flex;
-}
-
 .film__cue {
   left: 50%;
   bottom: 28px;
   transform: translateX(-50%);
-}
-
-.film__chapters {
-  left: clamp(24px, 4vw, 80px);
-  bottom: 28px;
-  gap: 24px;
-  list-style: none;
-  color: var(--fg3);
-}
-
-.film__chapters li {
-  transition: color 300ms ease;
-}
-
-.film__chapters li.is-on {
-  color: var(--fg);
 }
 
 /* Gold into crimson: the old seam, now the film's progress line. */
@@ -715,69 +696,9 @@ img {
     place-self: start center;
   }
 
-  .film--on .film__links {
-    justify-content: center;
-  }
-
-  .film__chapters {
-    left: 20px;
-    bottom: 24px;
-    gap: 16px;
-  }
-
   .film__cue {
     display: none !important;
   }
-}
-
-/* One column per card, however many home.md lists. */
-.home__wings {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: minmax(0, 1fr);
-  gap: 24px;
-}
-
-.wing {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 56px;
-  min-height: 220px;
-  padding: 28px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--card);
-  color: var(--fg);
-  transition: border-color 120ms ease;
-}
-
-.wing:hover {
-  border-color: var(--line-hover);
-  color: var(--fg);
-}
-
-.wing__blurb {
-  font-size: 13px;
-  color: var(--fg2);
-}
-
-.wing__foot {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 16px;
-}
-
-.wing__name {
-  font-size: 40px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-}
-
-.wing__arrow {
-  font-size: 22px;
-  color: var(--acc);
 }
 
 /* --------------------------------------------------------------------------
@@ -893,141 +814,67 @@ img {
   text-shadow: 0 0 10px var(--glow);
 }
 
-.home__posts {
+.home__section {
   display: flex;
   flex-direction: column;
   gap: 20px;
 }
 
-.home__posts-all {
+.home__more {
   align-self: flex-start;
   font-size: 14px;
   font-weight: 600;
+}
+
+/* A sub-list inside a section (technical notes under Writing) stands a little apart. */
+.home__section > h3.label {
+  margin-top: 20px;
+}
+
+/* About and Now, side by side from 721px. */
+.home__pair {
+  display: grid;
+  gap: 40px;
+}
+
+.home__pair .prose,
+.now__lead {
+  font-size: 16px;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.about__photo {
+  width: 96px;
+  height: 120px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  padding: 0;
+  list-style: none;
+  font-size: 17px;
+}
+
+.contact__place {
+  color: var(--fg2);
+}
+
+.contact ~ .btn {
+  align-self: flex-start;
 }
 
 @media (min-width: 721px) {
   .side-cards {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-}
 
-/* --------------------------------------------------------------------------
-   Creation
-   -------------------------------------------------------------------------- */
-
-.creation {
-  display: flex;
-  flex-direction: column;
-  gap: 48px;
-  padding-top: 64px;
-  padding-bottom: 80px;
-}
-
-.creation__intro {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.creation__intro p {
-  max-width: 640px;
-  color: var(--fg2);
-  text-wrap: pretty;
-}
-
-/*
- * Balance: two halves of equal weight, Angel and Demon, meeting at the same
- * gold-to-crimson seam. Mobile first: the halves stack
- * edge to edge and the seam runs across; from 900px they sit side by side,
- * the grid stretches both to the same height, and the seam stands upright.
- *
- * Each half carries `.side-angel` / `.side-demon`, so it keeps its own
- * palette whichever side the reader picked.
- */
-.creation__balance {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  margin-inline: -20px;
-}
-
-.creation__side {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 48px;
-  padding: 36px 20px;
-  color: var(--fg);
-}
-
-.creation__side.side-angel {
-  background:
-    radial-gradient(ellipse 70% 30% at 0% 0%, color-mix(in srgb, var(--angel-glow) 22%, transparent), transparent 70%),
-    radial-gradient(ellipse 60% 30% at 100% 60%, color-mix(in srgb, var(--angel-sky) 45%, transparent), transparent 70%),
-    var(--bg);
-}
-
-.creation__side.side-demon {
-  background:
-    conic-gradient(
-      from 250deg at 100% 100%,
-      transparent 0 14deg,
-      color-mix(in srgb, var(--demon-glow) 16%, transparent) 14deg 19deg,
-      transparent 19deg 31deg,
-      color-mix(in srgb, var(--demon-ember) 10%, transparent) 31deg 33deg,
-      transparent 33deg
-    ),
-    var(--bg);
-}
-
-/* The seam, on the Demon half's leading edge. */
-.creation__side.side-demon::before {
-  content: "";
-  position: absolute;
-  top: -1px;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background: linear-gradient(to right, var(--angel-glow), var(--demon-glow));
-  box-shadow: 0 0 14px color-mix(in srgb, var(--demon-glow) 60%, transparent);
-}
-
-.creation__section {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.creation__cards {
-  display: grid;
-  gap: 16px;
-}
-
-@media (min-width: 900px) {
-  .creation__balance {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    margin-inline: 0;
-  }
-
-  .creation__side {
-    padding: 40px;
-  }
-
-  .creation__side.side-angel {
-    border-radius: 14px 0 0 14px;
-  }
-
-  .creation__side.side-demon {
-    border-radius: 0 2px 2px 0;
-  }
-
-  .creation__side.side-demon::before {
-    top: 0;
-    bottom: 0;
-    left: -1px;
-    right: auto;
-    width: 2px;
-    height: auto;
-    background: linear-gradient(to bottom, var(--angel-glow), var(--demon-glow));
+  .home__pair {
+    grid-template-columns: 3fr 2fr;
   }
 }
 
@@ -1073,6 +920,19 @@ img {
   font-size: 12px;
   color: var(--fg3);
   white-space: nowrap;
+}
+
+.role__more summary {
+  width: fit-content;
+  font-size: 13px;
+  color: var(--acc);
+  cursor: pointer;
+}
+
+.role__more[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
 /* Tags --------------------------------------------------------------------- */
@@ -1187,6 +1047,25 @@ img {
 
 .context dd {
   margin: 0;
+}
+
+/* Proof in numbers: four cells, and the figure reads before where it is from. */
+.context--stats {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.context--stats > div {
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.context--stats dd {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  text-wrap: balance;
 }
 
 /* Markdown body: case studies, notes, experience. */
@@ -1310,7 +1189,7 @@ img {
 }
 
 /* --------------------------------------------------------------------------
-   About and Now
+   Plain page (not found)
    -------------------------------------------------------------------------- */
 
 .page {
@@ -1322,56 +1201,6 @@ img {
   padding-bottom: 112px;
   font-size: 17px;
   line-height: 1.6;
-}
-
-.about__head {
-  display: flex;
-  gap: 32px;
-  align-items: flex-start;
-}
-
-.about__photo {
-  width: 96px;
-  height: 120px;
-  flex: none;
-  border-radius: 6px;
-  object-fit: cover;
-  background: var(--sunk);
-}
-
-.about__photo--empty {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px dashed var(--fg3);
-  font-family: var(--mono);
-  font-size: 11px;
-  color: var(--fg3);
-}
-
-.about__head .page-title {
-  padding-top: 8px;
-}
-
-.now {
-  gap: 32px;
-}
-
-.now__head {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.now__lead {
-  font-size: 22px;
-  line-height: 1.5;
-  text-wrap: pretty;
-}
-
-.now__footnote {
-  font-size: 14px;
-  color: var(--fg2);
 }
 
 /* --------------------------------------------------------------------------
@@ -1393,12 +1222,20 @@ img {
    -------------------------------------------------------------------------- */
 
 @media (max-width: 720px) {
+  /* Two rows: name and theme toggle, then the five nav links. */
   :root {
-    --header-h: 56px;
+    --header-h: 92px;
   }
 
   .site-header {
+    flex-wrap: wrap;
+    align-content: center;
+    gap: 4px 20px;
     padding: 0 20px;
+  }
+
+  .site-header__end {
+    display: contents;
   }
 
   .site-header__name {
@@ -1423,19 +1260,19 @@ img {
   }
 
   .site-nav {
-    gap: 12px;
+    order: 1;
+    flex-basis: 100%;
+    justify-content: space-between;
+    gap: 8px;
     font-size: 13px;
   }
 
-  .site-footer {
-    flex-direction: column-reverse;
-    align-items: flex-start;
-    gap: 12px;
-    padding: 20px;
+  .site-nav a {
+    padding: 6px 0;
   }
 
-  .site-footer nav {
-    gap: 12px 20px;
+  .site-footer {
+    padding: 20px;
   }
 
   .wrap {
@@ -1448,8 +1285,8 @@ img {
     grid-template-columns: 1fr;
   }
 
-  .home__wings {
-    grid-auto-flow: row;
+  .context--stats {
+    grid-template-columns: repeat(2, 1fr);
   }
 
   .note-row {
@@ -1467,24 +1304,8 @@ img {
     padding-bottom: 40px;
   }
 
-  .wing {
-    gap: 32px;
-    min-height: 0;
-    padding: 20px;
-  }
-
-  .wing__name {
-    font-size: 30px;
-  }
-
   .page-title {
     font-size: 30px;
-  }
-
-  .creation {
-    gap: 40px;
-    padding-top: 40px;
-    padding-bottom: 56px;
   }
 
   .article {
@@ -1498,10 +1319,6 @@ img {
     padding-top: 48px;
     padding-bottom: 64px;
     font-size: 16px;
-  }
-
-  .now__lead {
-    font-size: 19px;
   }
 }
 

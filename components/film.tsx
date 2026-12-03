@@ -1,6 +1,5 @@
 'use client'
 
-import Link from 'next/link'
 import { useEffect, useRef } from 'react'
 
 // Must match the files in public/frames/{desktop,mobile} (scripts/slice-frames.sh). lib/frames.test.ts checks it.
@@ -9,8 +8,6 @@ const FRAMES = 192
 // Short enough that the two have not yet reached the name when it stops.
 const INTRO = 14
 const src = (set: string, i: number) => `/frames/${set}/f_${String(i + 1).padStart(4, '0')}.webp`
-
-type Card = { label: string; href: string }
 
 /**
  * The opening film: an angel and a demon fight, fuse, and one human is left
@@ -25,13 +22,11 @@ export default function Film({
   tagline,
   angel,
   demon,
-  cards,
 }: {
   name: string
   tagline?: string
   angel: string
   demon: string
-  cards: Card[]
 }) {
   const secRef = useRef<HTMLElement>(null)
   const cvRef = useRef<HTMLCanvasElement>(null)
@@ -47,7 +42,6 @@ export default function Film({
     const ready = new Uint8Array(FRAMES)
     const moments = Array.from(sec.querySelectorAll<HTMLElement>('[data-from]'))
     const cue = sec.querySelector<HTMLElement>('.film__cue')
-    const chapters = Array.from(sec.querySelectorAll<HTMLElement>('.film__chapters li'))
     const bar = sec.querySelector<HTMLElement>('.film__bar')
     let introLoaded = 0
     let t0 = 0
@@ -134,7 +128,6 @@ export default function Film({
         m.style.visibility = o < 0.01 ? 'hidden' : 'visible' // keeps hidden links out of the tab order
       }
       if (cue) cue.style.opacity = String(Math.max(0, 1 - p * 30))
-      chapters.forEach((c, n) => c.classList.toggle('is-on', Math.min(2, Math.floor(f * 3)) === n))
       if (bar) bar.style.transform = `scaleX(${f})`
     }
 
@@ -157,7 +150,7 @@ export default function Film({
   }, [])
 
   return (
-    <section className="film side-demon" ref={secRef} aria-labelledby="hero-name">
+    <section id="top" className="film side-demon" ref={secRef} aria-labelledby="hero-name">
       <div className="film__stage">
         <picture>
           <source media="(max-width: 720px)" srcSet={src('mobile', 0)} />
@@ -171,6 +164,14 @@ export default function Film({
               {name}
             </h1>
             {tagline && <p className="film__tagline">{tagline}</p>}
+            <div className="film__links">
+              <a href="#contact" className="btn btn--primary">
+                Get in touch
+              </a>
+              <a href="#work" className="btn">
+                See my work
+              </a>
+            </div>
           </div>
           {/* The fusion happens in the centre, so each life speaks from its own side. */}
           <div className="film__m film__m--sides" data-from="0.42" data-to="0.68">
@@ -180,23 +181,11 @@ export default function Film({
           {/* The human. */}
           <div className="film__m film__m--end" data-from="0.76" data-to="2">
             <p className="film__line">Leads the team. Still reads the diff.</p>
-            <div className="film__links">
-              {cards.map((card) => (
-                <Link key={card.href} href={card.href} className="film__link">
-                  {card.label} <span aria-hidden="true">→</span>
-                </Link>
-              ))}
-            </div>
           </div>
         </div>
         <span className="film__cue label" aria-hidden="true">
           Scroll
         </span>
-        <ol className="film__chapters label" aria-hidden="true">
-          <li>01 Fight</li>
-          <li>02 Fuse</li>
-          <li>03 Human</li>
-        </ol>
         <span className="film__bar" aria-hidden="true" />
       </div>
     </section>

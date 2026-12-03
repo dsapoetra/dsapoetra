@@ -3,6 +3,7 @@ company: "PT. Dans Multi Pro"
 role: "Engineering Manager"
 period: "Jan 2025 to Oct 2025"
 order: 2
+impact: "Delivered 100% of committed milestones on time for the telco account over ten months, owning estimation, staffing and client-facing delivery risk."
 summary: "Managed 30+ engineers across frontend, backend and full-stack squads at a software services company, delivering for one of Indonesia's largest telcos."
 ---
 

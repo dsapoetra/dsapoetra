@@ -26,6 +26,7 @@ export async function generateMetadata({
   return {
     title: study.title,
     description: study.summary,
+    alternates: { canonical: `/creation/${slug}` },
     openGraph: {
       type: 'article',
       title: study.title,
@@ -47,8 +48,8 @@ export default async function CaseStudyPage({
   return (
     <main className="article wrap wrap--read">
       <div className="article__head">
-        <Link href="/creation" className="back-link">
-          ← Creation / Case studies
+        <Link href="/#work" className="back-link">
+          ← Work / Case studies
         </Link>
         <h1 className="page-title">{study.title}</h1>
         <div className="article__meta">

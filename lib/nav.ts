@@ -1,36 +1,34 @@
 /**
  * The nav items, in order, and which URLs each of them owns.
  *
- * A technical note lives at `/notes/outbox-pattern`, not under `/creation`,
- * because the short URL is the better one to share. But it is still a page of
- * the Creation section, and the nav has to say so while you read it. `owns` is
- * what makes that true without hard-coding it into every template.
+ * The homepage is the whole pitch on one page, so every item is an anchor
+ * into it. From a detail page the same link goes home and lands on the
+ * section. `owns` says which detail pages belong to a section, so the nav
+ * can mark it while you read one: a case study is Work, a note is Writing.
  */
 export type NavItem = {
   href: string
   label: string
-  /** Extra path prefixes that mark this item active. */
+  /** Path prefixes that mark this item active. */
   owns?: string[]
 }
 
 export const nav: NavItem[] = [
-  { href: '/creation', label: 'Creation', owns: ['/notes'] },
-  { href: '/about', label: 'About' },
-  { href: '/now', label: 'Now' },
+  { href: '/#work', label: 'Work', owns: ['/creation'] },
+  { href: '/#experience', label: 'Experience' },
+  { href: '/#writing', label: 'Writing', owns: ['/notes'] },
+  { href: '/#about', label: 'About' },
+  { href: '/#contact', label: 'Contact' },
 ]
 
 /**
- * Which nav item `pathname` belongs to, or `null` on the homepage.
- *
- * The homepage marks nothing: it is the two wings side by side and belongs to
- * neither. Matching is by path segment, so `/notes` owning a route can never
- * accidentally claim a future `/notebooks`.
+ * Which nav item `pathname` belongs to, or `null` (the homepage, where the
+ * items are anchors and none is "the current page"). Matching is by path
+ * segment, so `/notes` can never accidentally claim a future `/notebooks`.
  */
 export function activeHref(pathname: string): string | null {
   const owner = nav.find((item) =>
-    [item.href, ...(item.owns ?? [])].some(
-      (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`)
-    )
+    (item.owns ?? []).some((prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`))
   )
   return owner?.href ?? null
 }

@@ -21,6 +21,7 @@ export async function generateMetadata({
   return {
     title: note.title,
     description: note.summary,
+    alternates: { canonical: `/notes/${slug}` },
     openGraph: {
       type: 'article',
       title: note.title,
@@ -38,8 +39,8 @@ export default async function NotePage({ params }: PageProps<'/notes/[slug]'>) {
   return (
     <main className="article wrap wrap--read">
       <div className="article__head">
-        <Link href="/creation" className="back-link">
-          ← Creation / Technical notes
+        <Link href="/#writing" className="back-link">
+          ← Writing / Technical notes
         </Link>
         <h1 className="page-title">{note.title}</h1>
         <div className="article__meta">

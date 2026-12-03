@@ -12,11 +12,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     loadNotes(),
   ])
 
-
-  const pages = ['', '/creation', '/about', '/now'].map((path) => ({
-    url: `${site.url}${path}`,
-    changeFrequency: 'monthly' as const,
-  }))
+  // One page carries the pitch; the anchors on it are not URLs of their own.
+  const pages = [{ url: site.url, changeFrequency: 'monthly' as const }]
 
   const dated = [
     ...caseStudies.map((entry) => ({ path: `/creation/${entry.slug}`, date: entry.date })),

@@ -51,38 +51,28 @@ export const siteSchema = z.object({
   links: z.array(link).default([]),
   /** Medium RSS feed. Its newest posts show on the homepage; absent hides the section. */
   medium: z.string().url().optional(),
+  /** Shows the "Download CV" button. Turn on once `public/cv.pdf` exists. */
+  cv: z.boolean().default(false),
 })
 
 export const homeSchema = z.object({
   title: z.string().min(1),
   /**
    * The film's two voices: building on the Demon's side in sans, leading on
-   * the Angel's side in serif (the same split as Creation). Separate fields because each
+   * the Angel's side in serif. Separate fields because each
    * lands on a different side of the film.
    */
   lead: z.string().min(1),
   leadSerif: z.string().min(1),
   /** The short line under the name, in the film's first moment. */
   tagline: z.string().optional(),
-  cards: z
-    .array(
-      z.object({
-        label: z.string().min(1),
-        href: z.string().min(1),
-        blurb: z.string().min(1),
-      })
-    )
-    .min(1),
-})
-
-export const creationPageSchema = z.object({
-  title: z.string().min(1),
-  intro: z.string().min(1),
+  /** The "proof in numbers" tiles under the film: the figure, then where it is from. */
+  stats: z.array(z.object({ value: z.string().min(1), label: z.string().min(1) })).default([]),
 })
 
 export const aboutSchema = z.object({
   title: z.string().min(1),
-  /** Path under `public/`. Absent renders the dashed placeholder from 1k. */
+  /** Path under `public/`. Absent renders no photo. */
   photo: z.string().optional(),
   photoAlt: z.string().optional(),
 })
@@ -92,12 +82,10 @@ export const nowSchema = z.object({
   updated: isoDate,
   /** The one large sentence. */
   lead: z.string().min(1),
-  /** The small grey line under it. */
-  footnote: z.string().optional(),
 })
 
 // ---------------------------------------------------------------------------
-// Creation
+// Work
 // ---------------------------------------------------------------------------
 
 export const experienceSchema = z.object({
@@ -107,6 +95,8 @@ export const experienceSchema = z.object({
   period: z.string().min(1),
   /** Sorts the list. Newest first; `to now` roles want the highest number. */
   order,
+  /** The one line the homepage timeline shows: the result that mattered. */
+  impact: z.string().optional(),
   /** One grey line above the body: what the company does. */
   summary: z.string().optional(),
   /** One grey line below the body: what you owned. */
@@ -137,12 +127,14 @@ export const caseStudySchema = z.object({
   context: z.record(z.string(), z.string()).default({}),
   /** The bordered closing section. Optional; absent means no section. */
   reflection: z.string().optional(),
+  /** Not ready: no card, no page, not in the sitemap. */
+  draft: z.boolean().default(false),
 })
 
 export const noteSchema = z.object({
   title: z.string().min(1),
   date: isoDate,
-  /** Right-hand column on the Creation list: `system design`, `payments`. */
+  /** Right-hand column on the homepage list: `system design`, `payments`. */
   category: z.string().min(1),
   summary: z.string().optional(),
   readingTime: z.number().int().positive().optional(),
@@ -150,7 +142,6 @@ export const noteSchema = z.object({
 
 export type Site = z.infer<typeof siteSchema>
 export type Home = z.infer<typeof homeSchema>
-export type CreationPage = z.infer<typeof creationPageSchema>
 export type About = z.infer<typeof aboutSchema>
 export type Now = z.infer<typeof nowSchema>
 export type Experience = z.infer<typeof experienceSchema>

@@ -13,10 +13,9 @@ edit it, commit. That is the whole process. You should never need to open a
 | Publish a technical note | new file in `notes/` |
 | Add a job | new file in `experience/` |
 | Add a project | new file in `projects/` |
-| Change your name, location, footer links, or Medium feed | `site.md` |
-| Change the homepage sentences, tagline, or the card below the posts | `pages/home.md` |
-| Change the Creation page headline and intro | `pages/creation.md` |
-| Rewrite the About page | `pages/about.md` |
+| Change your name, location, contact links, Medium feed, or turn on the CV button | `site.md` |
+| Change the homepage sentences, tagline, or the four stat tiles | `pages/home.md` |
+| Rewrite the About block | `pages/about.md` |
 | Update "what I'm up to now" | `pages/now.md` |
 
 Two kinds of file live here, and the difference matters:
@@ -25,8 +24,8 @@ Two kinds of file live here, and the difference matters:
   **The filename becomes the URL**, so name it the way you want the link to
   read, and settle it before you publish. Renaming breaks every link anyone has
   shared.
-- **Page copy** is a single file named after a route (`pages/now.md` → `/now`).
-  It holds that page's own headline and intro. Not writing; the words the page
+- **Page copy** is a single file per homepage block (`pages/now.md` is the
+  Now block). It holds that block's own words. Not writing; the words the page
   is *made of*.
 
 ## Four things that will bite you
@@ -36,8 +35,8 @@ Two kinds of file live here, and the difference matters:
    build fails. This is deliberate: it fails loudly instead of sorting wrong.
 2. **A thing that is not ready is absent, not empty.** Delete the file and the
    entry disappears cleanly. Delete a whole folder and its section disappears
-   with it. There is no on/off switch anywhere, because the file *is* the
-   switch.
+   with it. The one switch is `draft: true` on a case study, which keeps a
+   piece you are still writing off the site.
 3. **Reading times are computed, not written.** They come from the word count
    at 200 words a minute. Only set `readingTime:` when the count lies.
 4. **No em dashes.** House style. Use a comma or a colon.
@@ -50,7 +49,8 @@ Two kinds of file live here, and the difference matters:
 ---
 title: Strangling a live PHP payments monolith
 date: "2026-08-30"
-summary: One sentence. This is the card text on the Creation page.
+summary: One sentence. This is the card text on the homepage.
+draft: true       # optional. No card, no page, not in the sitemap.
 readingTime: 12   # optional
 context:          # the three-cell block under the title, any keys you like
   System: ...
@@ -78,7 +78,7 @@ the piece instead of quietly vanishing, so it gets drawn.
 ---
 title: "Outbox pattern without a framework: 200 lines and a cron"
 date: "2026-09-02"
-category: system design    # right-hand column on the Creation page
+category: system design    # right-hand column on the homepage list
 summary: ...               # optional, used for search engines
 ---
 ```
@@ -95,12 +95,14 @@ company: OLX Indonesia
 role: Engineering Manager, Payments and Monetization
 period: 2022 to now        # printed as written, not parsed
 order: 1
+impact: One line, the result.          # optional, shown on the homepage timeline
 summary: What the company does.        # optional, grey line above
 scope: "Scope of ownership: ..."       # optional, grey line below
 ---
 ```
 
-The body is the main paragraph: what *you* did.
+The body is the main paragraph: what *you* did. It sits with `summary` and
+`scope` behind "Details" on the timeline.
 
 ### `projects/`
 
@@ -118,13 +120,13 @@ link:                                      # optional
 
 ### `pages/home.md`
 
-The homepage sentence is two fields because the typeface switch mid-sentence
-is the design: `lead` is set in sans, `leadSerif` in serif, on the same line.
+`lead` (sans) and `leadSerif` (serif) are the film's two voices. `stats` is
+the row of tiles under it: `value` is the figure, `label` where it is from.
 
 ### `pages/about.md`
 
 Add `photo: /me.jpg` (a file in `public/`) and `photoAlt:` when you have one.
-Until then the page renders a dashed placeholder holding the space.
+Until then no photo is shown.
 
 ## Adding a photo or a diagram
 

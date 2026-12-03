@@ -21,12 +21,16 @@ export type MediumPost = {
 }
 
 /*
- * Technical posts lean Demon; everything else (learning, parenting, the human
+ * Technical and engineering management posts lean Demon; everything else (learning, parenting, the human
  * stuff) leans Angel. Matched against the tags AND the title's words, because
  * Medium posts can go out with no tags at all. A prefix match, so
  * `software-design` and `systems` need no entry of their own.
  */
-const DEMON_WORDS = ['software', 'java', 'system', 'solid', 'interface', 'abstract', 'aws', 'architecture']
+const DEMON_WORDS = [
+  'software', 'java', 'system', 'solid', 'interface', 'abstract', 'aws', 'architecture',
+  // Engineering management counts as the working life too.
+  'engineer', 'manag', 'leader',
+]
 
 export function sideFor(tags: string[], title = ''): Side {
   const words = [...tags, ...title.toLowerCase().split(/[^a-z0-9-]+/)]

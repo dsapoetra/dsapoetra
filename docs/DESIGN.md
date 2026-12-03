@@ -13,10 +13,9 @@ than a split down the middle of every screen.
 - **Demon**: near-black, deep crimson, ember. Geometric sans (Space Grotesk),
   near-square corners. The working life.
 
-Two places show both sides at once: the homepage film (below) and the
-Creation page (two balanced halves joined by a glowing gold-to-crimson
-seam). The visitor's chosen side colours the rest of the site, and cards
-lean to one side or the other within it.
+The homepage film (below) shows both sides at once. The visitor's chosen
+side colours the rest of the site, and cards lean to one side or the other
+within it.
 
 ## The film
 
@@ -27,11 +26,11 @@ canvas, over five screens of scroll with the stage pinned.
 
 Three moments of text take turns against it:
 
-| Chapter | Film | Text |
+| Part | Film | Text |
 |---|---|---|
-| 01 Fight | the two charge and clash | name and tagline, in the ground between them |
+| 01 Fight | the two charge and clash | name, tagline and the two buttons (Get in touch, See my work) |
 | 02 Fuse | both dissolve into one column of light | `leadSerif` on the Angel's left, `lead` on the Demon's right |
-| 03 Human | one person, lit gold and crimson | the closing line and a link per card in `home.md` |
+| 03 Human | one person, lit gold and crimson | the closing line |
 
 - The film is always the Demon palette (`.side-demon`): the footage is dark
   whichever side the reader picked. It slides under the header
@@ -128,8 +127,8 @@ and projects. Props: `side`, `title`, and optionally `meta`, `body`, `tags`,
 - Hover: the card tilts 1.2° toward its side (Angel left, Demon right) and
   glows in `--glow`. The tilt only runs under
   `prefers-reduced-motion: no-preference`.
-- Side: Medium posts by topic (see below). On Creation, case studies and
-  projects are Demon, matching the half they sit in.
+- Side: Medium posts by topic (see below). Case studies and projects are
+  Demon.
 
 All links glow on hover: gold on Angel, crimson on Demon.
 
@@ -149,11 +148,11 @@ The homepage reads the feed in `content/site.md` (`medium:`) at build time
 and re-reads it at most once an hour (`revalidate = 3600` in `app/page.tsx`),
 so a new post appears within the hour with no commit or deploy.
 
-- The homepage shows the **newest 4** posts (`app/page.tsx`); the feed itself
-  carries 10. Older ones drop off.
+- The homepage shows **4** posts (`app/page.tsx`): Demon posts first, newest
+  first within each side. The feed itself carries 10.
 - Side: a post leans **Demon** if any tag or title word starts with one of
   `DEMON_WORDS` in `lib/medium.ts` (software, java, system, architecture,
-  aws, …). Everything else leans **Angel**. Tag a post `software-…` to push
+  aws, engineer, manag, …). Everything else leans **Angel**. Tag a post `software-…` to push
   it Demon; edit `DEMON_WORDS` to change the rule.
 - Excerpt: the first ~220 characters of the post's prose, with headings,
   captions, quotes and code removed.
@@ -176,21 +175,22 @@ link:
 ---
 ```
 
-`order` sets position. Projects sit on Creation's Demon half. `link` is
+`order` sets position. `link` is
 optional, and the card reads "View on {label}".
 
-## Creation
+## Homepage
 
-`/creation` is balanced across the seam. **Leading** sits on an Angel half:
-every role whose title contains "Manager" or "Lead". **Building** sits on a
-Demon half: the remaining engineering roles, then case studies, projects and
-technical notes. The split is by job title, so a new experience file lands
-on the right side with no extra field. From 900px the halves stand side by side,
-stretched to the same height, with a gold-to-crimson seam between
-them; below that they stack edge to edge and the seam runs across. The halves
-use `.side-angel` / `.side-demon`, so they keep their palettes in either
-theme. The grouping was chosen so both halves carry about the same amount of
-content; if one grows much longer, move a section across.
+One page, in this order, each section with the id the nav anchors to: film
+(`#top`), proof in numbers (`#proof`, the `stats` in `home.md`, drawn with
+the case study context block), selected work (`#work`), experience
+(`#experience`: one line of `impact` per role, the rest behind a native
+"Details" disclosure), projects (`#projects`), writing (`#writing`), about
+and now (`#about`), contact (`#contact`).
+
+Buttons (`.btn`, `.btn--primary`) are pills in `--fg`: outlined, or filled
+for the primary action.
+
+Under 721px the header is two rows: name and theme toggle, then the nav.
 
 ## Layout
 
@@ -199,8 +199,7 @@ Measures, one per template:
 | Template | Max width |
 |---|---|
 | Home (below the hero) | 880 |
-| Creation | 1120 |
-| Case study, note, About, Now | 720 |
+| Case study, note | 720 |
 
 Cards: one column, two from 721px. Everything else collapses to one column
 under 720px. The stylesheet is desktop first with a `max-width: 720px` block
@@ -211,4 +210,4 @@ at the end.
 - No em dashes.
 - `2026-09-02` in lists; `6 September 2026` in prose and on cards.
 - Meta separator is `·`.
-- The portfolio section is called **Creation**.
+- The portfolio section is called **Work**. Case study URLs keep `/creation/`.

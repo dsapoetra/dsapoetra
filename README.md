@@ -1,9 +1,11 @@
 # dsapoetra.com
 
-A personal portfolio, half Angel and half Demon. The homepage opens with a
-scroll-driven film (an angel and a demon fight, then fuse into one human)
-and the latest posts from Medium (pulled from the RSS feed);
-**Creation** holds experience, case studies, projects and technical notes.
+A personal portfolio, half Angel and half Demon. The homepage is the whole
+pitch on one page: a scroll-driven film (an angel and a demon fight, then
+fuse into one human), then proof in numbers, selected work, experience,
+projects, writing (Medium posts from the RSS feed, plus on-site notes),
+about and now, and contact. Case studies and technical notes keep their own
+pages.
 
 Next.js App Router, no CMS, no database, no admin login. Every page is static;
 the homepage re-reads the Medium feed at most once an hour.
@@ -38,7 +40,7 @@ npm run build` is the whole deployment.
 | Publish a case study | new file in `content/case-studies/` |
 | Publish a technical note | new file in `content/notes/` |
 | Add a job or a project | new file in `content/experience/` or `content/projects/` |
-| Change your name, location, footer links, Medium feed | `content/site.md` |
+| Change your name, location, contact links, Medium feed, CV button | `content/site.md` |
 | Change a page's own words | the matching file in `content/pages/` |
 | Update "what I'm up to now" | `content/pages/now.md` |
 
@@ -63,13 +65,17 @@ lib/theme.ts      the Angel/Demon switch's shared logic
 docs/DESIGN.md    tokens, theme toggle, cards, how to add content
 ```
 
-Routes: `/`, `/creation`, `/creation/<case-study>`, `/notes/<note>`, `/about`,
-`/now`. The old `/work` URLs and `/writing` redirect permanently
-(`next.config.ts`).
+Routes: `/`, `/creation/<case-study>`, `/notes/<note>`. The nav items are
+anchors into the homepage (`/#work`, `/#experience`, `/#writing`, `/#about`,
+`/#contact`). The old section pages (`/creation`, `/about`, `/now`, `/work`,
+`/writing`) redirect permanently to their anchor (`next.config.ts`).
 
-A note lives at a short URL of its own (`/notes/outbox-pattern`, not
-`/creation/notes/...`) because that is the better link to share. `lib/nav.ts`
-is what still marks **Creation** in the nav while you read it.
+The section is called **Work**, but case studies keep their `/creation/...`
+URLs so shared links do not break. `lib/nav.ts` marks **Work** in the nav
+while you read a case study and **Writing** while you read a note.
+
+To add a CV: put the file at `public/cv.pdf` and set `cv: true` in
+`content/site.md`. The Contact section then shows "Download CV".
 
 ### Three things worth knowing before you change the code
 

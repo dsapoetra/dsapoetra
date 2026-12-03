@@ -11,14 +11,18 @@ const nextConfig: NextConfig = {
    * Production is untouched: there, chunk names are content-hashed.
    */
   /*
-   * Work was renamed Creation, and Writing moved to Medium (shown on the
-   * homepage). Permanent redirects keep every link anyone shared working.
+   * The section pages were folded into the homepage. Permanent redirects
+   * keep every link anyone shared working. Case studies stay at
+   * /creation/:slug: the section is called Work now, the URLs did not move.
    */
   async redirects() {
     return [
-      { source: '/work', destination: '/creation', permanent: true },
+      { source: '/creation', destination: '/#work', permanent: true },
+      { source: '/about', destination: '/#about', permanent: true },
+      { source: '/now', destination: '/#about', permanent: true },
+      { source: '/work', destination: '/#work', permanent: true },
       { source: '/work/:slug', destination: '/creation/:slug', permanent: true },
-      { source: '/writing', destination: '/', permanent: true },
+      { source: '/writing', destination: '/#writing', permanent: true },
     ]
   },
 
