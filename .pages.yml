@@ -1,0 +1,151 @@
+# Pages CMS (https://pagescms.org): a form editor over the markdown in content/.
+# Sign in at https://app.pagescms.org with GitHub and open this repository.
+# Every save is a commit to this branch, and Vercel deploys it like any other.
+#
+# The site's own rules still apply: lib/content/schema.ts validates every file
+# at build time, so a bad save fails the deploy instead of breaking the page.
+
+media:
+  input: public
+  output: /
+
+settings:
+  content:
+    # Keep frontmatter keys this file does not describe (a case study's
+    # `context` block, for one) instead of deleting them on save.
+    merge: true
+
+content:
+  - name: site
+    label: Site and contact
+    type: file
+    path: content/site.md
+    fields:
+      - { name: name, label: Full name, type: string, required: true }
+      - { name: shortName, label: Short name (mobile header), type: string, required: true }
+      - { name: url, label: Site URL, type: string, required: true }
+      - { name: description, label: Meta description, type: text, required: true }
+      - { name: medium, label: Medium RSS feed, type: string }
+      - { name: location, label: Location, type: string, required: true }
+      - { name: cv, label: Show "Download CV" (needs public/cv.pdf), type: boolean }
+      - name: links
+        label: Contact links
+        type: object
+        list: true
+        fields:
+          - { name: label, label: Label, type: string, required: true }
+          - { name: href, label: URL, type: string, required: true }
+
+  - name: home
+    label: Homepage film and stats
+    type: file
+    path: content/pages/home.md
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: tagline, label: Tagline under the name, type: string }
+      - { name: leadSerif, label: Angel line (leading), type: text, required: true }
+      - { name: lead, label: Demon line (building), type: text, required: true }
+      - name: stats
+        label: Proof in numbers
+        type: object
+        list: true
+        fields:
+          - { name: value, label: Figure, type: string, required: true }
+          - { name: label, label: Where it is from, type: string, required: true }
+
+  - name: about
+    label: About
+    type: file
+    path: content/pages/about.md
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: photo, label: Photo, type: image }
+      - { name: photoAlt, label: Photo description, type: string }
+      - { name: body, label: Text, type: rich-text }
+
+  - name: now
+    label: Now
+    type: file
+    path: content/pages/now.md
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: updated, label: Updated, type: date, required: true, options: { format: yyyy-MM-dd } }
+      - { name: lead, label: The one sentence, type: text, required: true }
+      - { name: body, label: More (optional), type: rich-text }
+
+  - name: case-studies
+    label: Case studies
+    type: collection
+    path: content/case-studies
+    # The filename is the URL. Settle the title before the first save.
+    filename: '{primary}.md'
+    view:
+      fields: [title, date, draft]
+      primary: title
+      default: { sort: date, order: desc }
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: draft, label: Draft (hidden from the site), type: boolean }
+      - { name: date, label: Date, type: date, required: true, options: { format: yyyy-MM-dd } }
+      - { name: summary, label: Card text (one sentence), type: text, required: true }
+      - { name: readingTime, label: Reading time override (minutes), type: number }
+      - { name: reflection, label: What I'd do differently, type: text }
+      # Markdown source, not the visual editor: a visual editor would mangle <Diagram /> tags and code blocks.
+      - { name: body, label: Body (markdown), type: code, options: { format: markdown } }
+
+  - name: notes
+    label: Technical notes
+    type: collection
+    path: content/notes
+    filename: '{primary}.md'
+    view:
+      fields: [title, date, category]
+      primary: title
+      default: { sort: date, order: desc }
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: date, label: Date, type: date, required: true, options: { format: yyyy-MM-dd } }
+      - { name: category, label: Category, type: string, required: true }
+      - { name: summary, label: Summary (search engines), type: text }
+      - { name: readingTime, label: Reading time override (minutes), type: number }
+      - { name: body, label: Body (markdown), type: code, options: { format: markdown } }
+
+  - name: experience
+    label: Experience
+    type: collection
+    path: content/experience
+    filename: '{primary}.md'
+    view:
+      fields: [company, role, period, order]
+      primary: company
+      default: { sort: order, order: asc }
+    fields:
+      - { name: company, label: Company, type: string, required: true }
+      - { name: role, label: Title, type: string, required: true }
+      - { name: period, label: Period (printed as written), type: string, required: true }
+      - { name: order, label: Order (1 is newest), type: number }
+      - { name: impact, label: Impact (the one line on the timeline), type: text }
+      - { name: summary, label: What the company does, type: text }
+      - { name: scope, label: Stack or scope, type: text }
+      - { name: body, label: What you did, type: rich-text }
+
+  - name: projects
+    label: Projects
+    type: collection
+    path: content/projects
+    filename: '{primary}.md'
+    view:
+      fields: [name, order]
+      primary: name
+      default: { sort: order, order: asc }
+    fields:
+      - { name: name, label: Name, type: string, required: true }
+      - { name: summary, label: One line, type: text, required: true }
+      - { name: tags, label: Tags (lowercase), type: string, list: true }
+      - { name: order, label: Order, type: number }
+      - name: link
+        label: Link
+        type: object
+        fields:
+          - { name: label, label: Label, type: string }
+          - { name: href, label: URL, type: string }

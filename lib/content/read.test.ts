@@ -96,16 +96,19 @@ describe('readCollection', () => {
   })
 
   /*
-   * An unquoted YAML date becomes a Date object, not a string, and every
-   * comparison downstream then behaves differently. Failing here, by name, is
-   * far cheaper than a list that silently sorts wrong in production.
+   * What the CMS writes: a date YAML reads as a Date object, and cleared
+   * optional fields left behind as blanks. Both must read as if typed by hand.
    */
-  it('rejects an unquoted date', async () => {
-    await write('notes/x.md', '---\ntitle: X\ndate: 2026-01-01\ncategory: c\n---\nx\n')
+  it('reads an unquoted date and ignores blank optional fields', async () => {
+    await write(
+      'notes/x.md',
+      '---\ntitle: X\ndate: 2026-01-01\ncategory: c\nsummary: ""\nreadingTime:\n---\nx\n'
+    )
 
-    await expect(
-      readCollection('notes', noteSchema, byNewestFirst)
-    ).rejects.toThrow(/date/)
+    const [note] = await readCollection('notes', noteSchema, byNewestFirst)
+    expect(note.date).toBe('2026-01-01')
+    expect(note.summary).toBeUndefined()
+    expect(note.readingTime).toBeUndefined()
   })
 
   it('rejects a date that is not a real calendar day', async () => {

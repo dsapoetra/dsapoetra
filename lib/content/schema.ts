@@ -9,12 +9,12 @@ import { z } from 'zod'
  * the whole site sorts on these strings, and a silently rolled date sorts into
  * the wrong place instead of failing the build.
  *
- * QUOTE YOUR DATES in frontmatter. Unquoted, YAML parses `2026-08-25` into its
- * own date type and gray-matter hands us a Date object, not a string.
+ * Quoted or not: unquoted, YAML parses `2026-08-25` into its own date type,
+ * and `tidy` in read.ts turns that back into the string before it gets here.
  */
 const isoDate = z
   .string()
-  .regex(/^\d{4}-\d{2}-\d{2}$/, 'must be a quoted date like "2026-09-02"')
+  .regex(/^\d{4}-\d{2}-\d{2}$/, 'must be a date like "2026-09-02"')
   .refine((value) => {
     const parsed = new Date(`${value}T00:00:00Z`)
     return !Number.isNaN(parsed.getTime()) && parsed.toISOString().startsWith(value)

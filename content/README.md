@@ -4,6 +4,11 @@ Everything published here is a markdown file in this folder. Find the file,
 edit it, commit. That is the whole process. You should never need to open a
 `.tsx` file to publish.
 
+Or use the forms: sign in at [app.pagescms.org](https://app.pagescms.org) with
+GitHub and open this repository. It edits these same files and commits for
+you (`.pages.yml` at the repo root describes the forms). A case study's
+`context` block has no form; edit that one in the file.
+
 ## Where things live
 
 | To do this | Add or edit |
@@ -28,11 +33,10 @@ Two kinds of file live here, and the difference matters:
   Now block). It holds that block's own words. Not writing; the words the page
   is *made of*.
 
-## Four things that will bite you
+## Things that will bite you
 
-1. **Quote your dates.** `date: "2026-09-02"`, with the quotation marks.
-   Unquoted, YAML turns it into a date object rather than a string and the
-   build fails. This is deliberate: it fails loudly instead of sorting wrong.
+1. **Dates are `2026-09-02`.** Quoted or not. A day that does not exist
+   (`2026-02-30`) fails the build instead of sorting wrong.
 2. **A thing that is not ready is absent, not empty.** Delete the file and the
    entry disappears cleanly. Delete a whole folder and its section disappears
    with it. The one switch is `draft: true` on a case study, which keeps a

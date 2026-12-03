@@ -7,7 +7,9 @@ projects, writing (Medium posts from the RSS feed, plus on-site notes),
 about and now, and contact. Case studies and technical notes keep their own
 pages.
 
-Next.js App Router, no CMS, no database, no admin login. Every page is static;
+Next.js App Router, no database, no admin route. Content can also be edited
+through [Pages CMS](https://app.pagescms.org), a hosted form editor that
+commits to this repo (`.pages.yml`). Every page is static;
 the homepage re-reads the Medium feed at most once an hour.
 
 **Everything published here is a markdown file in [`content/`](content/).**

@@ -54,10 +54,31 @@ function isMissing(error: unknown): boolean {
   return error instanceof Error && 'code' in error && error.code === 'ENOENT'
 }
 
+/**
+ * Frontmatter as a person would have typed it, whatever tool wrote it.
+ *
+ * The CMS (.pages.yml) saves a cleared field as `''` or `null` and may write a
+ * date unquoted, which YAML then parses into a Date. By hand you would have
+ * left the line out and quoted the date, so that is what this restores: blank
+ * values and the objects left empty by them are dropped, and a Date becomes
+ * its `YYYY-MM-DD`.
+ */
+export function tidy(value: unknown): unknown {
+  if (value instanceof Date) return value.toISOString().slice(0, 10)
+  if (Array.isArray(value)) return value.map(tidy).filter((item) => item !== undefined)
+  if (value && typeof value === 'object') {
+    const kept = Object.entries(value)
+      .map(([key, inner]) => [key, tidy(inner)])
+      .filter(([, inner]) => inner !== undefined)
+    return kept.length > 0 ? Object.fromEntries(kept) : undefined
+  }
+  return value === null || value === '' ? undefined : value
+}
+
 /** Splits frontmatter from body and validates the frontmatter. */
 function parse<T>(raw: string, where: string, schema: z.ZodType<T>): Entry<T> {
   const { data, content } = matter(raw)
-  const parsed = schema.safeParse(data)
+  const parsed = schema.safeParse(tidy(data) ?? {})
   if (!parsed.success) throw invalid(where, parsed.error)
   return {
     ...parsed.data,
