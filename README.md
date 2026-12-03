@@ -1,7 +1,8 @@
 # dsapoetra.com
 
-A personal portfolio, half Angel and half Demon. The homepage leads with a
-split hero and the latest posts from Medium (pulled from the RSS feed);
+A personal portfolio, half Angel and half Demon. The homepage opens with a
+scroll-driven film (an angel and a demon fight, then fuse into one human)
+and the latest posts from Medium (pulled from the RSS feed);
 **Creation** holds experience, case studies, projects and technical notes.
 
 Next.js App Router, no CMS, no database, no admin login. Every page is static;

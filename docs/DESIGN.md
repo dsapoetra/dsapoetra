@@ -13,17 +13,46 @@ than a split down the middle of every screen.
 - **Demon**: near-black, deep crimson, ember. Geometric sans (Space Grotesk),
   near-square corners. The working life.
 
-Two places show both sides at once, joined by the same glowing
-gold-to-crimson seam: the homepage hero (a diagonal split, stacked under
-721px, with the name and tagline on the seam) and the Creation page (two
-balanced halves). The visitor's chosen side colours the rest of the site,
-and cards lean to one side or the other within it.
+Two places show both sides at once: the homepage film (below) and the
+Creation page (two balanced halves joined by a glowing gold-to-crimson
+seam). The visitor's chosen side colours the rest of the site, and cards
+lean to one side or the other within it.
+
+## The film
+
+`components/film.tsx` opens the homepage: an angel and a demon fight, fuse
+into light, and one human is left standing. It is an 8 second generated
+video cut into 192 frames; scroll position picks the frame drawn to a
+canvas, over five screens of scroll with the stage pinned.
+
+Three moments of text take turns against it:
+
+| Chapter | Film | Text |
+|---|---|---|
+| 01 Fight | the two charge and clash | name and tagline, in the ground between them |
+| 02 Fuse | both dissolve into one column of light | `leadSerif` on the Angel's left, `lead` on the Demon's right |
+| 03 Human | one person, lit gold and crimson | the closing line and a link per card in `home.md` |
+
+- The film is always the Demon palette (`.side-demon`): the footage is dark
+  whichever side the reader picked. It slides under the header
+  (`--header-h`) so the stage fills the first screen.
+- The first 14 frames play on their own after load, so the page moves
+  before anyone scrolls.
+- No JS, or `prefers-reduced-motion`: one screen, the first frame, all the
+  text at once. Nothing is hidden behind the scroll.
+- Under 721px the film is a 4:3 window (its own centre-cut frame set) with
+  the text below it.
+- To remake it: edit `media/keyframe.prompt.txt`, `media/video.prompt.txt`
+  or `media/style.txt`, run `scripts/gen-video.sh <model> 1080p
+  media/opening.mp4` with `OPENROUTER_API_KEY` set, then
+  `scripts/slice-frames.sh media/opening.mp4`. `lib/frames.test.ts` fails
+  `npm test` if the frame count and `FRAMES` disagree.
 
 ## Tokens
 
 There are two layers.
 
-**Side palettes** never change with the theme. The hero and the cards read
+**Side palettes** never change with the theme. The film and the cards read
 them directly.
 
 | Angel | Demon | Used for |
@@ -66,7 +95,7 @@ Two families, self-hosted by `next/font` in `app/layout.tsx`.
 
 | Face | Variable | Where |
 |---|---|---|
-| Newsreader 400/500/600 + italic | `--serif` | Angel: hero name, Angel card titles |
+| Newsreader 400/500/600 + italic | `--serif` | Angel: the name and closing line in the film, Angel card titles |
 | Space Grotesk 400 to 700 | `--sans` | Demon: body, nav, all meta, Demon card titles |
 
 `--mono` is an alias for `--sans`, kept so older rules for values (dates,
@@ -106,10 +135,9 @@ All links glow on hover: gold on Angel, crimson on Demon.
 
 ## Motion
 
-Three things move: the card tilt, the seam's slow breathing glow, and colour
-transitions. The tilt and the seam are opt-in under
-`prefers-reduced-motion: no-preference`, so they are absent, not just fast,
-for anyone who asked for less motion.
+Three things move: the film, the card tilt, and colour transitions. The film
+and the tilt are opt-in under `prefers-reduced-motion: no-preference`, so
+they are absent, not just fast, for anyone who asked for less motion.
 
 ## Adding content
 
@@ -121,7 +149,8 @@ The homepage reads the feed in `content/site.md` (`medium:`) at build time
 and re-reads it at most once an hour (`revalidate = 3600` in `app/page.tsx`),
 so a new post appears within the hour with no commit or deploy.
 
-- The feed carries only the **newest 10** posts. Older ones drop off.
+- The homepage shows the **newest 4** posts (`app/page.tsx`); the feed itself
+  carries 10. Older ones drop off.
 - Side: a post leans **Demon** if any tag or title word starts with one of
   `DEMON_WORDS` in `lib/medium.ts` (software, java, system, architecture,
   aws, …). Everything else leans **Angel**. Tag a post `software-…` to push
@@ -157,7 +186,7 @@ every role whose title contains "Manager" or "Lead". **Building** sits on a
 Demon half: the remaining engineering roles, then case studies, projects and
 technical notes. The split is by job title, so a new experience file lands
 on the right side with no extra field. From 900px the halves stand side by side,
-stretched to the same height, with the hero's gold-to-crimson seam between
+stretched to the same height, with a gold-to-crimson seam between
 them; below that they stack edge to edge and the seam runs across. The halves
 use `.side-angel` / `.side-demon`, so they keep their palettes in either
 theme. The grouping was chosen so both halves carry about the same amount of
@@ -174,8 +203,8 @@ Measures, one per template:
 | Case study, note, About, Now | 720 |
 
 Cards: one column, two from 721px. Everything else collapses to one column
-under 720px. The hero is written mobile first; the rest of the stylesheet is
-desktop first with a `max-width: 720px` block at the end.
+under 720px. The stylesheet is desktop first with a `max-width: 720px` block
+at the end.
 
 ## Copy rules
 

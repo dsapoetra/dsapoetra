@@ -56,13 +56,13 @@ export const siteSchema = z.object({
 export const homeSchema = z.object({
   title: z.string().min(1),
   /**
-   * The hero's two halves: the working life on the Demon side in sans, the
-   * writing life on the Angel side in serif. Separate fields because each
-   * lands in a different half of the hero.
+   * The film's two voices: building on the Demon's side in sans, leading on
+   * the Angel's side in serif (the same split as Creation). Separate fields because each
+   * lands on a different side of the film.
    */
   lead: z.string().min(1),
   leadSerif: z.string().min(1),
-  /** The short line under the name, on the hero's seam. */
+  /** The short line under the name, in the film's first moment. */
   tagline: z.string().optional(),
   cards: z
     .array(

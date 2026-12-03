@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import Film from '@/components/film'
 import SideCard from '@/components/side-card'
 import { loadHome, loadSite } from '@/lib/content'
 import { longDate } from '@/lib/content/dates'
@@ -10,25 +11,21 @@ export const revalidate = 3600
 
 export default async function HomePage() {
   const [home, site] = await Promise.all([loadHome(), loadSite()])
-  const posts = await loadMediumPosts(site.medium)
+  // The feed carries ten; the homepage shows the newest four. Sorted here so
+  // "newest" does not depend on the order Medium happens to list them in.
+  const posts = (await loadMediumPosts(site.medium))
+    .sort((a, b) => b.date.localeCompare(a.date))
+    .slice(0, 4)
 
   return (
     <main className="home">
-      {/*
-        The name comes first in the DOM so a screen reader meets it first; the
-        grid places it on the seam between the two halves. The writing life is
-        the Angel half, the working life the Demon half.
-      */}
-      <section className="hero" aria-labelledby="hero-name">
-        <div className="hero__seam-text">
-          <h1 id="hero-name" className="hero__name">
-            {site.name}
-          </h1>
-          {home.tagline && <p className="hero__tagline">{home.tagline}</p>}
-        </div>
-        <p className="hero__angel">{home.leadSerif}</p>
-        <p className="hero__demon">{home.lead}</p>
-      </section>
+      <Film
+        name={site.name}
+        tagline={home.tagline}
+        angel={home.leadSerif}
+        demon={home.lead}
+        cards={home.cards}
+      />
 
       {posts.length > 0 && site.medium && (
         <section className="home__posts wrap wrap--home" aria-labelledby="posts-heading">
